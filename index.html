@@ -7,8 +7,8 @@
   <meta name="description" content="이인기 · Embedded Linux, C++, Network, eBPF, Robotics. 장치와 네트워크 사이에서 안정적인 동작을 설계합니다.">
   <title>Inkiiee — Systems in Motion</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=slam-card">
-  <script src="./app.js?v=slam-card" defer></script>
+  <link rel="stylesheet" href="./style.css?v=cpu-project">
+  <script src="./app.js?v=cpu-project" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
@@ -60,7 +60,7 @@
 
     <section id="work" class="section-anchor work-section">
       <div class="section-heading reveal"><div><p class="eyebrow">SELECTED WORK</p><h2>코드로 설명하는 경험</h2></div><p>무엇을 만들었는지,<br>왜 그렇게 설계했는지.</p></div>
-      <div class="work-filter reveal" role="group" aria-label="프로젝트 분야 필터"><button data-filter="all" aria-pressed="true">전체 프로젝트</button><button data-filter="network" aria-pressed="false">Networking</button><button data-filter="kernel" aria-pressed="false">Linux & eBPF</button><button data-filter="robotics" aria-pressed="false">Robotics</button><span id="project-count" aria-live="polite">3 PROJECTS</span></div>
+      <div class="work-filter reveal" role="group" aria-label="프로젝트 분야 필터"><button data-filter="all" aria-pressed="true">전체 프로젝트</button><button data-filter="network" aria-pressed="false">Networking</button><button data-filter="kernel" aria-pressed="false">Linux & eBPF</button><button data-filter="robotics" aria-pressed="false">Robotics</button><button data-filter="architecture" aria-pressed="false">Architecture</button><span id="project-count" aria-live="polite">4 PROJECTS</span></div>
       <div class="project-grid">
         <article class="project-card project-featured reveal" data-category="network">
           <div class="project-visual proxy-visual" aria-hidden="true"><div class="visual-top"><span>ASYNC RELAY PIPELINE</span><span>HTTP / TLS</span></div><div class="proxy-flow"><div class="flow-client"><span>CLIENT</span><i></i><i></i><i></i></div><div class="flow-track"><b></b><b></b><b></b></div><div class="flow-core"><span>CO_AWAIT</span><strong>async<br>proxy</strong><div class="queue-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="flow-track"><b></b><b></b><b></b></div><div class="flow-server"><span>UPSTREAM</span><i></i><i></i><i></i></div></div><div class="visual-bottom"><span>BOUNDED QUEUE</span><span>EXPLICIT LIFETIMES</span><span>BACKPRESSURE</span></div></div>
@@ -79,6 +79,26 @@
             </video>
           </figure>
           <div class="project-content"><div class="project-meta"><span>ROBOTICS</span><span>개인 · 실험 프로젝트</span></div><h3>C++ 2D Navigation</h3><p>센서 입력에서 지도 작성, A* 경로 계획, 로컬 제어까지 연결한 자율주행 스택.</p><div class="tags"><span>ROS 2</span><span>SLAM</span><span>A*</span><span>Qt 6</span></div><div class="project-footer"><button class="detail-link" data-project="robot">설계 자세히 보기 <span aria-hidden="true">+</span></button><a class="repository-link" href="https://github.com/Inkiiee/cpp-2d-navigation-stack" target="_blank" rel="noopener noreferrer" aria-label="C++ 2D Navigation GitHub 저장소">GitHub <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 6H3v9h9v-3M9 3h6v6m0-6-8 8"/></svg></a></div></div>
+        </article>
+        <article class="project-card project-featured reveal" id="aarch64-simulator" data-category="architecture">
+          <figure class="project-visual cpu-trace">
+            <figcaption class="console-bar">AArch64 내장 데모 실행 결과</figcaption>
+            <pre class="console-log"><code><span class="log-muted">$ ./arm64_cpu</span>
+
+<span class="log-good">[SVC print] X0 = 55 (0x37)</span>
+PC=0x0008 | INSN=0x1b027c20 | + 97 cyc
+PC=0x0010 | INSN=0x1ac30804 | +129 cyc</code></pre>
+          </figure>
+          <div class="project-content">
+            <div class="project-meta"><span>ARCHITECTURE</span><span>개인 · 공개 저장소</span></div>
+            <h3>AArch64 CPU Simulator</h3>
+            <p>D 플립플롭 레지스터와 ALU부터 명령어 디코더까지 C++17로 구현한 정수 명령어 시뮬레이터. 기계어 바이너리를 실행하고 명령어별 사이클을 추적합니다.</p>
+            <div class="tags"><span>C++17</span><span>AArch64</span><span>ALU</span><span>CPU Simulation</span></div>
+            <div class="project-footer">
+              <button class="detail-link" data-project="cpu">설계 자세히 보기 <span aria-hidden="true">+</span></button>
+              <a class="repository-link" href="https://github.com/Inkiiee/learning_computer" target="_blank" rel="noopener noreferrer" aria-label="AArch64 CPU Simulator GitHub 저장소">GitHub <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 6H3v9h9v-3M9 3h6v6m0-6-8 8"/></svg></a>
+            </div>
+          </div>
         </article>
       </div>
       <p class="work-note">구현 범위와 실행 방법은 연결된 저장소에 정리했습니다.</p>

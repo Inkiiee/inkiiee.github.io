@@ -132,6 +132,17 @@ const projects = {
       ['연결 지점', '지도와 위치, 경로, 속도 명령이 각각 다른 단계에서 생성됩니다. navigation launch로 세 패키지를 함께 실행하고 Qt 화면에서 지도와 주행 정보를 확인합니다.'],
       ['실행과 검증 범위', 'ROS 2 Humble과 Qt 6를 기준으로 빌드·실행 방법을 제공합니다. Gazebo·TurtleBot3에서도 실험했으며, 실로봇에서는 수동 주행 중 생성한 2D 지도를 slam_toolbox 결과와 비교했습니다.']
     ]
+  },
+  cpu: {
+    category: 'ARCHITECTURE / C++17', title: 'AArch64 CPU Simulator',
+    summary: '디지털 논리 회로의 구성 요소부터 명령어 실행까지 C++17로 모사한 시뮬레이터입니다. RAM에 적재한 AArch64 기계어를 실행하고 사이클과 레지스터 상태를 확인할 수 있습니다.',
+    url: 'https://github.com/Inkiiee/learning_computer/blob/main/docs/README.md',
+    sections: [
+      ['레지스터와 데이터패스', 'D 래치로 마스터–슬레이브 D 플립플롭을 구성했습니다. 멀티플렉서로 읽을 레지스터와 ALU 결과를 선택하고, 디멀티플렉서로 대상 레지스터의 쓰기를 활성화합니다.'],
+      ['여러 사이클에 걸친 연산', '곱셈과 나눗셈은 제어 유닛의 상태 머신이 처리합니다. 명령어가 끝날 때까지 PC를 유지하고, 클록마다 ALU 호출 한 번으로 시프트와 가감산을 진행합니다.'],
+      ['실행 검증', '재귀 sum(10)이 스택 프레임을 사용해 X0에 55를 반환합니다. 32비트 MUL은 97사이클, UDIV는 129사이클이 걸립니다. 내장 자가 테스트와 CLI 회귀 테스트로 명령어와 메모리 경계 동작을 확인합니다.'],
+      ['지원 범위', '현재 AArch64 정수 명령어의 일부와 raw 바이너리 실행을 지원합니다. 특권 레벨·MMU와 Linux 부팅은 향후 확장 범위입니다.']
+    ]
   }
 };
 const projectDialog = $('#project-dialog');

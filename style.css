@@ -46,7 +46,8 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
   word-break: keep-all;
 }
 
-#slam-demo { scroll-margin-top: 30px; }
+#slam-demo,
+#aarch64-simulator { scroll-margin-top: 30px; }
 .project-visual.project-card-demo {
   height: 220px;
   margin: 0;
@@ -73,6 +74,16 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
   object-fit: contain;
 }
 @media (max-width: 760px) {
-  #slam-demo { scroll-margin-top: 95px; }
+  #slam-demo,
+  #aarch64-simulator { scroll-margin-top: 95px; }
   .project-visual.project-card-demo { height: clamp(220px, 70vw, 290px); }
+}
+
+.cpu-trace { margin: 0; }
+.cpu-trace .console-bar { flex: none; }
+.cpu-trace .console-log {
+  margin: auto 0;
+  padding: 22px clamp(16px, 3vw, 32px);
+  overflow-x: auto;
+  white-space: pre;
 }
