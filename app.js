@@ -96,6 +96,7 @@ $$('[data-filter]').forEach(button => button.addEventListener('click', () => {
     const visible = filter === 'all' || card.dataset.category === filter;
     card.hidden = !visible;
     if (visible) { count++; card.classList.add('is-visible'); }
+    else { $('video', card)?.pause(); }
   });
   $('#project-count').textContent = `${count} PROJECT${count === 1 ? '' : 'S'}`;
   updateScroll();
@@ -136,6 +137,7 @@ const projects = {
 const projectDialog = $('#project-dialog');
 let dialogOpener = null;
 $$('[data-project]').forEach(button => button.addEventListener('click', () => {
+  $('#slam-card-video')?.pause();
   const data = projects[button.dataset.project];
   dialogOpener = button;
   $('#dialog-category').textContent = data.category;
