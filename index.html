@@ -8,7 +8,7 @@
   <title>Inkiiee — Systems in Motion</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css?v=cpu-project">
-  <script src="./app.js?v=cpu-project" defer></script>
+  <script src="./app.js?v=cpu-datapath" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
@@ -92,8 +92,8 @@ PC=0x0010 | INSN=0x1ac30804 | +129 cyc</code></pre>
           <div class="project-content">
             <div class="project-meta"><span>ARCHITECTURE</span><span>개인 · 공개 저장소</span></div>
             <h3>AArch64 CPU Simulator</h3>
-            <p>D 플립플롭 레지스터와 ALU부터 명령어 디코더까지 C++17로 구현한 정수 명령어 시뮬레이터. 기계어 바이너리를 실행하고 명령어별 사이클을 추적합니다.</p>
-            <div class="tags"><span>C++17</span><span>AArch64</span><span>ALU</span><span>CPU Simulation</span></div>
+            <p>1비트 논리 게이트를 조합해 전가산기·멀티플렉서·D 플립플롭을 만들고, 이를 연결해 AArch64 정수 CPU의 데이터패스를 C++17로 모델링했습니다.</p>
+            <div class="tags"><span>C++17</span><span>AArch64</span><span>Logic Gates</span><span>CPU Datapath</span></div>
             <div class="project-footer">
               <button class="detail-link" data-project="cpu">설계 자세히 보기 <span aria-hidden="true">+</span></button>
               <a class="repository-link" href="https://github.com/Inkiiee/learning_computer" target="_blank" rel="noopener noreferrer" aria-label="AArch64 CPU Simulator GitHub 저장소">GitHub <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 6H3v9h9v-3M9 3h6v6m0-6-8 8"/></svg></a>
