@@ -99,5 +99,21 @@
   </main>
 
   <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span id="dialog-category" class="eyebrow"></span><button id="close-dialog" class="icon-button" aria-label="프로젝트 상세 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><h2 id="dialog-title"></h2><p id="dialog-summary"></p><div id="dialog-sections"></div><a id="dialog-repository" class="button primary" href="https://github.com/Inkiiee" target="_blank" rel="noopener noreferrer">저장소와 실행 방법 보기</a></dialog>
+<template id="robot-demo">
+  <section class="project-demo" aria-labelledby="robot-demo-title">
+    <h3 id="robot-demo-title">실로봇 2D SLAM 데모</h3>
+    <figure>
+      <video controls playsinline preload="none" width="672" height="576" poster="cpp-2d-slam-poster.jpg" aria-describedby="robot-video-caption">
+        <source src="cpp-2d-slam-demo.mp4" type="video/mp4">
+        <a href="cpp-2d-slam-demo.mp4">실로봇 데모 영상 열기</a>
+      </video>
+      <figcaption id="robot-video-caption">수동 주행 중 지도와 궤적이 쌓이는 화면을 10배속으로 편집했습니다. 재생 시간은 43초입니다.</figcaption>
+    </figure>
+    <figure>
+      <img src="cpp-2d-slam-map-comparison.png" width="810" height="783" loading="lazy" alt="같은 실내 공간에서 얻은 두 지도의 벽 셀을 정렬해 겹친 이미지">
+      <figcaption>별도 주행에서 얻은 5 cm 해상도 지도를 정렬했습니다. 검정은 공통 벽, 파랑은 <code>slam_toolbox</code>에만 있는 벽, 빨강은 <code>cpp_2d_slam</code>에만 있는 벽입니다.</figcaption>
+    </figure>
+  </section>
+</template>
 </body>
 </html>

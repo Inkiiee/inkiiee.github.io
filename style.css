@@ -22,3 +22,26 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 @media(min-width:761px) and (max-height:800px){.sidebar{padding-top:25px;padding-bottom:20px}.sidebar-intro{margin:23px 0}.sidebar nav{gap:6px}.sidebar-bottom{padding-top:20px}.sidebar-signature{display:none}.social-links{margin:12px 0 18px}.preferences{gap:12px}}
 @media(max-width:760px){.mobile-menu{display:flex}.sidebar{overflow:visible}}
 @media(min-width:1081px) and (max-width:1190px){.hero-layout{grid-template-columns:1.05fr 1fr;gap:22px;min-height:530px;padding-block:45px 30px}.hero h1{font-size:30px;letter-spacing:-1.5px}.hero-description{font-size:16px}.hero-copy{padding-bottom:0}.hero-stage{margin:0;max-width:none;width:auto;min-height:350px}.hero-stage canvas{height:285px}.hero-footnote{font-size:11px}}
+
+.project-demo figure { margin: 0; }
+.project-demo figure + figure { margin-top: 18px; }
+.project-demo video,
+.project-demo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.project-demo video {
+  max-width: 500px;
+  margin-inline: auto;
+  background: var(--bg);
+  aspect-ratio: 7 / 6;
+}
+.project-demo figcaption {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+  word-break: keep-all;
+}

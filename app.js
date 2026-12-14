@@ -129,7 +129,7 @@ const projects = {
     sections: [
       ['구성', 'cpp_2d_slam은 LiDAR·odometry·IMU를 입력받아 지도를 만들고, global_planner는 점유 격자와 목표로 A* 경로를 계획합니다. local_controller는 경로 추종과 로컬 장애물 회피를 담당합니다.'],
       ['연결 지점', '지도와 위치, 경로, 속도 명령이 각각 다른 단계에서 생성됩니다. navigation launch로 세 패키지를 함께 실행하고 Qt 화면에서 지도와 주행 정보를 확인합니다.'],
-      ['실행과 검증 범위', 'ROS 2 Humble과 Qt 6를 기준으로 빌드·실행 방법이 정리돼 있습니다. Gazebo·TurtleBot3 환경의 실험 경험이며, 실물 로봇의 정량 주행 성능을 입증하는 자료로 제시하지 않습니다.']
+      ['실행과 검증 범위', 'ROS 2 Humble과 Qt 6를 기준으로 빌드·실행 방법을 제공합니다. Gazebo·TurtleBot3에서도 실험했으며, 실로봇에서는 수동 주행 중 생성한 2D 지도를 slam_toolbox 결과와 비교했습니다.']
     ]
   }
 };
@@ -142,12 +142,16 @@ $$('[data-project]').forEach(button => button.addEventListener('click', () => {
   $('#dialog-title').textContent = data.title;
   $('#dialog-summary').textContent = data.summary;
   $('#dialog-repository').href = data.url;
-  $('#dialog-sections').replaceChildren(...data.sections.map(([heading, description]) => {
+  const sections = $('#dialog-sections');
+  sections.replaceChildren(...data.sections.map(([heading, description]) => {
     const section = document.createElement('section');
     const h3 = document.createElement('h3');
     const p = document.createElement('p');
     h3.textContent = heading; p.textContent = description; section.append(h3, p); return section;
   }));
+  if (button.dataset.project === 'robot') {
+    sections.prepend($('#robot-demo').content.cloneNode(true));
+  }
   projectDialog.showModal();
   projectDialog.scrollTop = 0;
   document.body.classList.add('modal-open');
@@ -158,7 +162,11 @@ projectDialog.addEventListener('click', event => { if (event.target === projectD
   const bounds = projectDialog.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) projectDialog.close();
 } });
-projectDialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); dialogOpener?.focus(); });
+projectDialog.addEventListener('close', () => {
+  $('video', projectDialog)?.pause();
+  document.body.classList.remove('modal-open');
+  dialogOpener?.focus();
+});
 
 const investigation = [
   { scope: 'SCOPE / TLS CONNECTION', lines: [['$ repeated connection close', 'muted'], ['glibc: corrupted double-linked list', 'alert'], ['', ''], ['TLS 세션 설정을 바꿔도 증상 재현', '']], note: '종료 시점의 로그에서 시작했습니다. 힙 이상이 감지된 위치와 실제 원인 위치가 같은지는 아직 알 수 없었습니다.' },
