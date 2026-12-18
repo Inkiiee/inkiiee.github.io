@@ -148,7 +148,7 @@ const projects = {
 const projectDialog = $('#project-dialog');
 let dialogOpener = null;
 $$('[data-project]').forEach(button => button.addEventListener('click', () => {
-  $('#slam-card-video')?.pause();
+  $$('.project-card video').forEach(video => video.pause());
   const data = projects[button.dataset.project];
   dialogOpener = button;
   $('#dialog-category').textContent = data.category;

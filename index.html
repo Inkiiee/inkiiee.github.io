@@ -7,8 +7,8 @@
   <meta name="description" content="이인기 · Embedded Linux, C++, Network, eBPF, Robotics. 장치와 네트워크 사이에서 안정적인 동작을 설계합니다.">
   <title>Inkiiee — Systems in Motion</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=cpu-project">
-  <script src="./app.js?v=cpu-datapath" defer></script>
+  <link rel="stylesheet" href="./style.css?v=amr-calibration">
+  <script src="./app.js?v=amr-calibration" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
@@ -60,7 +60,7 @@
 
     <section id="work" class="section-anchor work-section">
       <div class="section-heading reveal"><div><p class="eyebrow">SELECTED WORK</p><h2>코드로 설명하는 경험</h2></div><p>무엇을 만들었는지,<br>왜 그렇게 설계했는지.</p></div>
-      <div class="work-filter reveal" role="group" aria-label="프로젝트 분야 필터"><button data-filter="all" aria-pressed="true">전체 프로젝트</button><button data-filter="network" aria-pressed="false">Networking</button><button data-filter="kernel" aria-pressed="false">Linux & eBPF</button><button data-filter="robotics" aria-pressed="false">Robotics</button><button data-filter="architecture" aria-pressed="false">Architecture</button><span id="project-count" aria-live="polite">4 PROJECTS</span></div>
+      <div class="work-filter reveal" role="group" aria-label="프로젝트 분야 필터"><button data-filter="all" aria-pressed="true">전체 프로젝트</button><button data-filter="network" aria-pressed="false">Networking</button><button data-filter="kernel" aria-pressed="false">Linux & eBPF</button><button data-filter="robotics" aria-pressed="false">Robotics</button><button data-filter="architecture" aria-pressed="false">Architecture</button><span id="project-count" aria-live="polite">5 PROJECTS</span></div>
       <div class="project-grid">
         <article class="project-card project-featured reveal" data-category="network">
           <div class="project-visual proxy-visual" aria-hidden="true"><div class="visual-top"><span>ASYNC RELAY PIPELINE</span><span>HTTP / TLS</span></div><div class="proxy-flow"><div class="flow-client"><span>CLIENT</span><i></i><i></i><i></i></div><div class="flow-track"><b></b><b></b><b></b></div><div class="flow-core"><span>CO_AWAIT</span><strong>async<br>proxy</strong><div class="queue-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="flow-track"><b></b><b></b><b></b></div><div class="flow-server"><span>UPSTREAM</span><i></i><i></i><i></i></div></div><div class="visual-bottom"><span>BOUNDED QUEUE</span><span>EXPLICIT LIFETIMES</span><span>BACKPRESSURE</span></div></div>
@@ -79,6 +79,22 @@
             </video>
           </figure>
           <div class="project-content"><div class="project-meta"><span>ROBOTICS</span><span>개인 · 실험 프로젝트</span></div><h3>C++ 2D Navigation</h3><p>센서 입력에서 지도 작성, A* 경로 계획, 로컬 제어까지 연결한 자율주행 스택.</p><div class="tags"><span>ROS 2</span><span>SLAM</span><span>A*</span><span>Qt 6</span></div><div class="project-footer"><button class="detail-link" data-project="robot">설계 자세히 보기 <span aria-hidden="true">+</span></button><a class="repository-link" href="https://github.com/Inkiiee/cpp-2d-navigation-stack" target="_blank" rel="noopener noreferrer" aria-label="C++ 2D Navigation GitHub 저장소">GitHub <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 6H3v9h9v-3M9 3h6v6m0-6-8 8"/></svg></a></div></div>
+        </article>
+        <article class="project-card project-featured reveal" id="amr-calibration" data-category="robotics">
+          <figure class="project-visual project-card-demo">
+            <figcaption id="calibration-caption"><strong>실제 AMR 보정 시연</strong><span>40초</span></figcaption>
+            <video controls playsinline preload="none" width="1280" height="720" poster="amr-auto-calibration-poster.jpg" aria-labelledby="calibration-caption">
+              <source src="amr-auto-calibration.mp4" type="video/mp4">
+              <a href="amr-auto-calibration.mp4">센서 보정 영상 열기</a>
+            </video>
+          </figure>
+          <div class="project-content">
+            <div class="project-meta"><span>ROBOTICS</span></div>
+            <h3>AMR 센서 자동 보정 도구</h3>
+            <p>작업자에게 직진·후진·회전을 안내하며 주행 데이터를 수집하고, 전·후방 2D LiDAR의 설치 위치와 방향을 추정합니다.</p>
+            <p class="calibration-result">실로봇 시연에서 두 LiDAR가 관측한 같은 벽의 어긋남이 <strong>12.6 mm에서 7.3 mm</strong>로 줄었습니다.</p>
+            <div class="tags"><span>AMR</span><span>2D LiDAR</span><span>Sensor Calibration</span></div>
+          </div>
         </article>
         <article class="project-card project-featured reveal" id="aarch64-simulator" data-category="architecture">
           <figure class="project-visual cpu-trace">

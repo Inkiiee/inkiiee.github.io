@@ -47,6 +47,7 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 }
 
 #slam-demo,
+#amr-calibration,
 #aarch64-simulator { scroll-margin-top: 30px; }
 .project-visual.project-card-demo {
   height: 220px;
@@ -75,9 +76,13 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 }
 @media (max-width: 760px) {
   #slam-demo,
+  #amr-calibration,
   #aarch64-simulator { scroll-margin-top: 95px; }
   .project-visual.project-card-demo { height: clamp(220px, 70vw, 290px); }
 }
+
+.project-card .calibration-result { flex: none; color: var(--ink); }
+.calibration-result strong { color: var(--accent); }
 
 .cpu-trace { margin: 0; }
 .cpu-trace .console-bar { flex: none; }
